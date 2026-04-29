@@ -25,8 +25,12 @@ app.post("/exif", upload.single("file"), async (req, res) => {
     // 🔥 convertir a string limpio
     let fecha = null;
 
-    if (fechaRaw) {
-      fecha = fechaRaw.toString(); // clave
+    if (fechaRaw && fechaRaw.toDate) {
+      // convierte correctamente respetando zona
+      const dateObj = fechaRaw.toDate();
+
+      // formato ISO con timezone
+      fecha = dateObj.toISOString();
     }
 
     // 🧹 borrar archivo temporal
